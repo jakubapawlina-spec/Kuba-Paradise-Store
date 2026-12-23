@@ -6,24 +6,27 @@
 <title>KUBA'S PARADISE | Store</title>
 
 <style>
-@font-face {
-  font-family: Egyptienne;
-  src: url("./egyptienne-large.otf") format("opentype");
-  font-display: swap;
+* {
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #100d17;
   color: #f5efff;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
-button, input { font: inherit; }
+
+button, input {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 button {
   cursor: pointer;
   color: white;
   border: 0;
 }
+
 header {
   position: sticky;
   top: 0;
@@ -34,8 +37,9 @@ header {
   gap: 10px;
   padding: 12px 16px;
   background: #181020;
-  border-bottom: 1px solid #63358a;
+  border-bottom: 2px solid #8034ce;
 }
+
 .brand {
   display: flex;
   align-items: center;
@@ -43,13 +47,26 @@ header {
   font-size: clamp(15px, 4vw, 24px);
   font-weight: bold;
 }
-.brand img { width: 42px; height: 42px; object-fit: contain; }
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
 .cart {
   background: #8034ce;
   border-radius: 12px;
   padding: 12px 16px;
+  font-size: 20px;
+  font-weight: bold;
 }
-.hero { padding: 16px; background: #1c102b; }
+
+.hero {
+  padding: 16px;
+  background: #1c102b;
+}
+
 .hero img {
   display: block;
   width: 100%;
@@ -57,16 +74,19 @@ header {
   margin: auto;
   border-radius: 14px;
 }
+
 nav, .filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 nav {
   max-width: 1200px;
   margin: auto;
   padding: 16px;
 }
+
 nav button, .filters button {
   flex: 1;
   background: #251a33;
@@ -74,46 +94,98 @@ nav button, .filters button {
   border-radius: 10px;
   padding: 12px 10px;
   font-weight: 600;
+  font-size: 15px;
 }
+
 nav button.active, .filters button.active {
   background: #7630bc;
   border-color: #b56cff;
 }
-main { max-width: 1200px; margin: auto; padding: 16px; }
-h1 { color: #d3a5ff; margin: 8px 0 18px; }
-h2, h3 { margin: 8px 0; }
-.filters { margin-bottom: 20px; }
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+h1 {
+  color: #d3a5ff;
+  margin: 8px 0 18px;
+  font-size: 32px;
+}
+
+h2, h3 {
+  margin: 8px 0;
+}
+
+.filters {
+  margin-bottom: 20px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
 }
+
 .product, .panel {
   background: linear-gradient(145deg, #271b35, #191220);
   border: 1px solid #563270;
   border-radius: 16px;
   padding: 16px;
 }
-.product { display: flex; flex-direction: column; gap: 10px; }
+
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .product-art {
   height: 125px;
   display: grid;
   place-items: center;
-  font-size: 44px;
+  font-size: 42px;
+  font-weight: bold;
+  color: #d3a5ff;
   border-radius: 10px;
   background: radial-gradient(circle, #633193, #21152e);
 }
-.price { color: #d39bff; font-size: 24px; font-weight: bold; }
-.muted { color: #c2b0d1; font-size: 14px; }
-.actions { margin-top: auto; display: grid; gap: 8px; }
+
+.price {
+  color: #d39bff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.muted {
+  color: #c2b0d1;
+  font-size: 14px;
+}
+
+.actions {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+
 .buy, .gift {
   width: 100%;
   padding: 12px 8px;
   border-radius: 9px;
   font-weight: 600;
 }
-.buy { background: linear-gradient(90deg, #7430c1, #a54cf5); }
-.gift { background: #24172f; border: 1px solid #a45ce0; color: #e4b7ff; }
+
+.buy {
+  background: linear-gradient(90deg, #7430c1, #a54cf5);
+}
+
+.gift {
+  background: #24172f;
+  border: 1px solid #a45ce0;
+  color: #e4b7ff;
+}
+
 dialog {
   background: #21162d;
   color: white;
@@ -125,13 +197,18 @@ dialog {
   overflow: auto;
   padding: 22px;
 }
-dialog::backdrop { background: #000b; }
+
+dialog::backdrop {
+  background: #000b;
+}
+
 .close {
   float: right;
   background: #382544;
   border-radius: 8px;
   padding: 8px 12px;
 }
+
 input {
   width: 100%;
   background: #100d17;
@@ -141,21 +218,68 @@ input {
   border-radius: 8px;
   margin: 10px 0;
 }
-.cart-item { padding: 12px 0; border-bottom: 1px solid #563270; }
-.remove { background: #54283e; border-radius: 7px; padding: 7px 12px; }
-footer { text-align: center; color: #aa98ba; padding: 30px 15px; }
-[hidden] { display: none !important; }
+
+.cart-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #563270;
+}
+
+.remove {
+  background: #54283e;
+  border-radius: 7px;
+  padding: 7px 12px;
+}
+
+footer {
+  text-align: center;
+  color: #aa98ba;
+  padding: 30px 15px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 600px) {
-  nav { display: grid; grid-template-columns: repeat(2, 1fr); }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .product, .panel { padding: 10px; }
-  .product h3 { font-size: 16px; }
-  .product-art { height: 85px; font-size: 34px; }
-  .price { font-size: 20px; }
-  .buy, .gift { font-size: 12px; }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product, .panel {
+    padding: 10px;
+  }
+
+  .product h3 {
+    font-size: 16px;
+  }
+
+  .product-art {
+    height: 85px;
+    font-size: 34px;
+  }
+
+  .price {
+    font-size: 20px;
+  }
+
+  .buy, .gift {
+    font-size: 12px;
+  }
+
+  .filters button {
+    font-size: 14px;
+    padding: 12px 6px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -163,6 +287,7 @@ footer { text-align: center; color: #aa98ba; padding: 30px 15px; }
     <img src="kuba-icon.png" alt="Kuba logo">
     KUBA'S PARADISE
   </div>
+
   <button class="cart" onclick="openCart()" aria-label="Open cart">
     🛒 <span id="count">0</span>
   </button>
@@ -180,21 +305,27 @@ footer { text-align: center; color: #aa98ba; padding: 30px 15px; }
 </nav>
 
 <main>
+
   <section id="shop">
     <h1>Store</h1>
+
     <div class="filters" id="filters"></div>
+
     <div class="grid" id="products"></div>
   </section>
 
   <section id="profile" hidden>
     <h1>My Profile</h1>
+
     <div class="panel">
       <h2>Discord Account</h2>
       <p>Not connected</p>
       <p>Current Rank: None</p>
       <p>Total Spent: £0.00</p>
+
       <h3>Purchases</h3>
       <p>No orders</p>
+
       <h3>Subscriptions</h3>
       <p>No active subscriptions</p>
     </div>
@@ -202,214 +333,430 @@ footer { text-align: center; color: #aa98ba; padding: 30px 15px; }
 
   <section id="loyalty" hidden>
     <h1>Loyalty Ranks</h1>
+
     <div class="grid">
-      <div class="panel"><h2>Apprentice</h2><div class="price">£25</div></div>
-      <div class="panel"><h2>Journeyman</h2><div class="price">£100</div></div>
-      <div class="panel"><h2>Artisan</h2><div class="price">£150</div></div>
-      <div class="panel"><h2>Master</h2><div class="price">£250</div></div>
-      <div class="panel"><h2>Grandmaster</h2><div class="price">£500</div></div>
+
+      <div class="panel">
+        <h2>Apprentice</h2>
+        <div class="price">£25</div>
+      </div>
+
+      <div class="panel">
+        <h2>Journeyman</h2>
+        <div class="price">£100</div>
+      </div>
+
+      <div class="panel">
+        <h2>Artisan</h2>
+        <div class="price">£150</div>
+      </div>
+
+      <div class="panel">
+        <h2>Master</h2>
+        <div class="price">£250</div>
+      </div>
+
+      <div class="panel">
+        <h2>Grandmaster</h2>
+        <div class="price">£500</div>
+      </div>
+
     </div>
   </section>
 
   <section id="spenders" hidden>
     <h1>Top Spenders</h1>
+
     <div class="filters">
       <button class="active" onclick="showBoard('all',this)">All Time</button>
       <button onclick="showBoard('daily',this)">Daily</button>
     </div>
-    <div class="panel" id="board">No leaderboard data available.</div>
+
+    <div class="panel" id="board">
+      No leaderboard data available.
+    </div>
   </section>
+
 </main>
 
 <dialog id="cartModal">
-  <button class="close" onclick="document.getElementById('cartModal').close()">✕</button>
+
+  <button class="close" onclick="document.getElementById('cartModal').close()">
+    ✕
+  </button>
+
   <h2>Your Cart</h2>
+
   <div id="cartItems"></div>
+
   <h3 id="total">Total: £0.00</h3>
-  <button class="buy" onclick="checkout()">Continue to Checkout</button>
-  <p class="muted">Select your items again in the official Tip4Serv store. Your cart and gift details do not transfer automatically.</p>
+
+  <button class="buy" onclick="checkout()">
+    Continue to Checkout
+  </button>
+
+  <p class="muted">
+    Select your items again in the official Tip4Serv store.
+    Your cart and gift details do not transfer automatically.
+  </p>
+
 </dialog>
 
 <dialog id="giftModal">
-  <button class="close" onclick="document.getElementById('giftModal').close()">✕</button>
+
+  <button class="close" onclick="document.getElementById('giftModal').close()">
+    ✕
+  </button>
+
   <h2>Gift to Someone</h2>
+
   <p id="giftProduct"></p>
-  <input id="recipient" placeholder="Recipient Discord username">
-  <button class="buy" onclick="addGift()">Add Gift to Cart</button>
+
+  <input
+    id="recipient"
+    placeholder="Recipient Discord username"
+  >
+
+  <button class="buy" onclick="addGift()">
+    Add Gift to Cart
+  </button>
+
 </dialog>
 
-<footer>KUBA'S PARADISE • Rust Console Store</footer>
+<footer>
+  KUBA'S PARADISE • Rust Console Store
+</footer>
 
 <script>
 const storeURL = "https://kubasparadise.tip4serv.com/";
 
-// Name, price, cooldown, category, icon.
-// Donations use the store's own payment options.
 const products = [
-  ["Standard Build Pack",14.99,"48h","Lifetime","🏠"],
-  ["Build Plus Pack",29.99,"48h","Lifetime","🏠"],
-  ["Standard Gunna Pack",15.99,"12h","Lifetime","🎯"],
-  ["Gunna Expert Pack",29.99,"48h","Lifetime","🎯"],
 
-  ["Quick Roadster Kit",19.99,"45 min","One-Time","🚗"],
-  ["Quick Metal Kit",24.99,"60 min","One-Time","📦"],
-  ["Component Pack",19.99,"48h","One-Time","📦"],
-  ["Bradley Pack",19.99,"8h","One-Time","🎯"],
-  ["Electric Plus Pack",19.99,"48h","One-Time","⚡"],
-  ["Standard Electric Pack",13.99,"24h","One-Time","⚡"],
-  ["Quick Tommy",14.99,"30 min","One-Time","🎯"],
-  ["Quick Grief",9.99,"15 min","One-Time","📦"],
-  ["Heavy Raid",11.99,"","One-Time","📦"],
-  ["Light Raid",7.99,"","One-Time","📦"],
-  ["Silent Shooter",4.99,"","One-Time","🎯"],
-  ["HV PVP",4.99,"","One-Time","🎯"],
-  ["Satchel Raider",4.99,"","One-Time","📦"],
+  ["Standard Build Pack",14.99,"48h","Lifetime"],
+  ["Build Plus Pack",29.99,"48h","Lifetime"],
+  ["Standard Gunna Pack",15.99,"12h","Lifetime"],
+  ["Gunna Expert Pack",29.99,"48h","Lifetime"],
 
-  ["Vehicle Pass",19.99,"Separate timers","Extras","🚗"],
-  ["Vehicle Pass Subscription",11.00,"Subscription","Extras","🚗"],
-  ["Kit Reset",7.49,"","Extras","🔄"],
-  ["Donations",null,"","Extras","💜"]
+  ["Quick Roadster Kit",19.99,"45 min","One-Time"],
+  ["Quick Metal Kit",24.99,"60 min","One-Time"],
+  ["Component Pack",19.99,"48h","One-Time"],
+  ["Bradley Pack",19.99,"8h","One-Time"],
+  ["Electric Plus Pack",19.99,"48h","One-Time"],
+  ["Standard Electric Pack",13.99,"24h","One-Time"],
+  ["Quick Tommy",14.99,"30 min","One-Time"],
+  ["Quick Grief",9.99,"15 min","One-Time"],
+  ["Heavy Raid",11.99,"","One-Time"],
+  ["Light Raid",7.99,"","One-Time"],
+  ["Silent Shooter",4.99,"","One-Time"],
+  ["HV PVP",4.99,"","One-Time"],
+  ["Satchel Raider",4.99,"","One-Time"],
+
+  ["Vehicle Pass",19.99,"Separate timers","Extras"],
+  ["Vehicle Pass Subscription",11.00,"Subscription","Extras"],
+  ["Kit Reset",7.49,"","Extras"],
+  ["Donations",null,"","Extras"]
+
 ];
 
-const categories = ["One-Time","Extras","Lifetime"];
+const categories = [
+  "One-Time",
+  "Extras",
+  "Lifetime"
+];
+
 let currentCategory = "One-Time";
 let selectedGift = 0;
 let cart = [];
 
 try {
-  const saved = JSON.parse(localStorage.getItem("kubaCart") || "[]");
+  const saved = JSON.parse(
+    localStorage.getItem("kubaCart") || "[]"
+  );
+
   if (Array.isArray(saved)) {
     cart = saved.filter(item =>
-      item && Number.isInteger(item.id) && products[item.id] &&
+      item &&
+      Number.isInteger(item.id) &&
+      products[item.id] &&
       products[item.id][1] !== null
     );
   }
 } catch {}
 
 function renderFilters() {
+
   document.getElementById("filters").innerHTML =
     categories.map(category => `
-      <button class="${category === currentCategory ? "active" : ""}"
-        onclick="filterProducts('${category}')">${category}</button>
+      <button
+        class="${category === currentCategory ? "active" : ""}"
+        onclick="filterProducts('${category}')">
+        ${category}
+      </button>
     `).join("");
+
 }
 
 function renderProducts() {
+
   document.getElementById("products").innerHTML =
     products.map((p,i) => {
+
       if (p[3] !== currentCategory) return "";
+
       const donation = p[1] === null;
+
       return `
         <article class="product">
-          <div class="product-art">${p[4]}</div>
+
+          <div class="product-art">X</div>
+
           <h3>${p[0]}</h3>
-          <div class="price">${donation ? "Choose amount" : "£"+p[1].toFixed(2)}</div>
-          <div class="muted">${p[2] ? "Cooldown: "+p[2] : ""}</div>
-          <div class="actions">
-            ${donation
-              ? `<button class="buy" onclick="window.location.href=storeURL">Donate</button>`
-              : `<button class="buy" onclick="buyNow(${i})">Buy Now</button>
-                 <button class="gift" onclick="openGift(${i})">🎁 Gift to Someone</button>`}
+
+          <div class="price">
+            ${donation ? "Choose amount" : "£"+p[1].toFixed(2)}
           </div>
-        </article>`;
+
+          <div class="muted">
+            ${p[2] ? "Cooldown: "+p[2] : ""}
+          </div>
+
+          <div class="actions">
+
+            ${donation
+              ? `
+                <button class="buy"
+                  onclick="window.location.href=storeURL">
+                  Donate
+                </button>
+              `
+              : `
+                <button class="buy"
+                  onclick="buyNow(${i})">
+                  Buy Now
+                </button>
+
+                <button class="gift"
+                  onclick="openGift(${i})">
+                  🎁 Gift to Someone
+                </button>
+              `
+            }
+
+          </div>
+
+        </article>
+      `;
+
     }).join("");
+
 }
 
 function filterProducts(category) {
+
   currentCategory = category;
+
   renderFilters();
   renderProducts();
+
 }
 
-function showPage(page, button) {
+function showPage(page,button) {
+
   ["shop","profile","loyalty","spenders"].forEach(id => {
+
     document.getElementById(id).hidden = id !== page;
+
   });
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+
+  document.querySelectorAll("nav button").forEach(b => {
+
+    b.classList.remove("active");
+
+  });
+
   button.classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
 }
 
 function saveCart() {
-  try { localStorage.setItem("kubaCart",JSON.stringify(cart)); } catch {}
+
+  try {
+    localStorage.setItem(
+      "kubaCart",
+      JSON.stringify(cart)
+    );
+  } catch {}
+
   document.getElementById("count").textContent = cart.length;
+
 }
 
 function buyNow(i) {
-  cart.push({id:i,recipient:""});
+
+  cart.push({
+    id:i,
+    recipient:""
+  });
+
   saveCart();
   openCart();
+
 }
 
 function openGift(i) {
+
   selectedGift = i;
-  document.getElementById("giftProduct").textContent = products[i][0];
+
+  document.getElementById("giftProduct").textContent =
+    products[i][0];
+
   document.getElementById("recipient").value = "";
+
   document.getElementById("giftModal").showModal();
+
 }
 
 function addGift() {
-  const recipient = document.getElementById("recipient").value.trim();
+
+  const recipient =
+    document.getElementById("recipient").value.trim();
+
   if (!recipient) {
+
     alert("Enter the recipient's Discord username.");
+
     return;
+
   }
-  cart.push({id:selectedGift,recipient});
+
+  cart.push({
+    id:selectedGift,
+    recipient:recipient
+  });
+
   saveCart();
+
   document.getElementById("giftModal").close();
+
   openCart();
+
 }
 
 function openCart() {
+
   const container = document.getElementById("cartItems");
+
   container.replaceChildren();
+
   let total = 0;
+
   cart.forEach((item,i) => {
+
     const p = products[item.id];
+
     total += p[1];
+
     const row = document.createElement("div");
+
     row.className = "cart-item";
+
     const name = document.createElement("strong");
+
     name.textContent = p[0];
+
     const price = document.createElement("p");
+
     price.textContent = "£"+p[1].toFixed(2);
+
     const recipient = document.createElement("p");
+
     recipient.className = "muted";
-    recipient.textContent = item.recipient ? "Gift for: "+item.recipient : "For yourself";
+
+    recipient.textContent = item.recipient
+      ? "Gift for: "+item.recipient
+      : "For yourself";
+
     const remove = document.createElement("button");
+
     remove.className = "remove";
+
     remove.textContent = "Remove";
+
     remove.onclick = () => {
+
       cart.splice(i,1);
+
       saveCart();
       openCart();
+
     };
+
     row.append(name,price,recipient,remove);
+
     container.appendChild(row);
+
   });
-  if (!cart.length) container.textContent = "Your cart is empty.";
-  document.getElementById("total").textContent = "Total: £"+total.toFixed(2);
+
+  if (!cart.length) {
+
+    container.textContent = "Your cart is empty.";
+
+  }
+
+  document.getElementById("total").textContent =
+    "Total: £"+total.toFixed(2);
+
   const modal = document.getElementById("cartModal");
-  if (!modal.open) modal.showModal();
+
+  if (!modal.open) {
+
+    modal.showModal();
+
+  }
+
 }
 
 function checkout() {
+
   if (!cart.length) {
+
     alert("Your cart is empty.");
+
     return;
+
   }
+
   window.location.href = storeURL;
+
 }
 
 function showBoard(type,button) {
-  document.querySelectorAll("#spenders button").forEach(b => b.classList.remove("active"));
+
+  document.querySelectorAll("#spenders button").forEach(b => {
+
+    b.classList.remove("active");
+
+  });
+
   button.classList.add("active");
+
   document.getElementById("board").textContent =
-    type === "daily" ? "No daily leaderboard data available." : "No all-time leaderboard data available.";
+    type === "daily"
+      ? "No daily leaderboard data available."
+      : "No all-time leaderboard data available.";
+
 }
 
 filterProducts("One-Time");
+
 saveCart();
+
 </script>
+
 </body>
 </html>
