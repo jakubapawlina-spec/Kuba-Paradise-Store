@@ -1,5 +1,15 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KUBA'S PARADISE</title><style>
+<html lang="en"><style>
+@font-face {
+  font-family: "Egyptienne";
+  src: url("./egyptienne-large.woff2") format("woff2");
+  font-display: swap;
+}
+
+* {
+  font-family: "Egyptienne", Georgia, serif !important;
+}
+</style><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KUBA'S PARADISE</title><style>
 *{box-sizing:border-box}body{margin:0;background:#100c17;color:#f8f2ff;font-family:system-ui,sans-serif}header{position:sticky;top:0;background:#181020;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;border-bottom:1px solid #6d1aa8;gap:10px}strong{letter-spacing:1px}nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#e4b7ff;text-decoration:none}a:hover{text-decoration:underline}.hero{text-align:center;padding:70px 16px;background:radial-gradient(ellipse at top,#6d1aa8,#1b0d2c 65%,#100c17)}h1{font-size:clamp(34px,8vw,78px);margin:0;text-shadow:0 0 22px #a74cff;letter-spacing:2px}p{color:#d3c6df}.btn,button{display:inline-block;background:#7625b3;color:white;border:1px solid #a75ce0;border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer}.btn:hover,button:hover{background:#9139cf}main{max-width:1200px;margin:auto;padding:20px 5%}h2{margin-top:32px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:#251632}.filters button.active{background:#6d1aa8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-top:20px}.card{background:#1c1426;border:1px solid #43225e;border-radius:14px;overflow:hidden;padding:15px;display:flex;flex-direction:column;gap:8px}.art{height:80px;border-radius:8px;background:radial-gradient(ellipse at center,#7924b3,#2a153d);display:grid;place-items:center;font-size:28px;font-weight:900;color:#ebceff}.card h3,.card p{margin:0}.price{font-size:22px;font-weight:bold;color:#e5baff}.card .btn{margin-top:auto;text-align:center}.muted{font-size:13px;color:#b9a9c7}footer{text-align:center;padding:30px;border-top:1px solid #43225e;margin-top:30px}section{scroll-margin-top:80px}
 </style></head><body><header><strong>KUBA’S PARADISE</strong><nav><a href="#shop">Shop</a><a id="discord" href="https://discord.gg/kubasrce">Discord</a></nav></header><div class="hero"><h1>KUBA’S PARADISE</h1><p>Rust Console • Kits, passes & ranks</p><a class="btn" href="#shop">Browse shop</a></div><main><section id="shop"><h2>Shop</h2><div class="filters" id="filters"></div><div class="grid" id="products"></div></section><p class="muted">Payments and delivery are handled by the linked store. Check the store for current prices and terms.</p></main><footer>© KUBA’S PARADISE · <a href="https://discord.gg/kubasrce">Discord</a></footer><script>
 // EDIT THIS: replace with your current Tip4Serv storefront URL.
