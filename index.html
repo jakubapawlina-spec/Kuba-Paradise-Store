@@ -1,22 +1,546 @@
-<!doctype html>
-<html lang="en"><style>
-@font-face {
-  font-family: "Egyptienne";
-  src: url("./egyptienne-large.otf") format("opentype");
-  font-display: swap;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUBA'S PARADISE | Store</title>
+
+<style>
+@font-face{
+font-family:Egyptienne;
+src:url("egyptienne-large.otf") format("opentype");
 }
 
-* {
-  font-family: "Egyptienne", Georgia, serif !important;
+*{
+box-sizing:border-box;
+font-family:Egyptienne,Arial,sans-serif;
 }
-</style><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KUBA'S PARADISE</title><style>
-*{box-sizing:border-box}body{margin:0;background:#100c17;color:#f8f2ff;font-family:system-ui,sans-serif}header{position:sticky;top:0;background:#181020;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;border-bottom:1px solid #6d1aa8;gap:10px}strong{letter-spacing:1px}nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#e4b7ff;text-decoration:none}a:hover{text-decoration:underline}.hero{text-align:center;padding:70px 16px;background:radial-gradient(ellipse at top,#6d1aa8,#1b0d2c 65%,#100c17)}h1{font-size:clamp(34px,8vw,78px);margin:0;text-shadow:0 0 22px #a74cff;letter-spacing:2px}p{color:#d3c6df}.btn,button{display:inline-block;background:#7625b3;color:white;border:1px solid #a75ce0;border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer}.btn:hover,button:hover{background:#9139cf}main{max-width:1200px;margin:auto;padding:20px 5%}h2{margin-top:32px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:#251632}.filters button.active{background:#6d1aa8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-top:20px}.card{background:#1c1426;border:1px solid #43225e;border-radius:14px;overflow:hidden;padding:15px;display:flex;flex-direction:column;gap:8px}.art{height:80px;border-radius:8px;background:radial-gradient(ellipse at center,#7924b3,#2a153d);display:grid;place-items:center;font-size:28px;font-weight:900;color:#ebceff}.card h3,.card p{margin:0}.price{font-size:22px;font-weight:bold;color:#e5baff}.card .btn{margin-top:auto;text-align:center}.muted{font-size:13px;color:#b9a9c7}footer{text-align:center;padding:30px;border-top:1px solid #43225e;margin-top:30px}section{scroll-margin-top:80px}
-</style></head><body><header><strong>KUBA’S PARADISE</strong><nav><a href="#shop">Shop</a><a id="discord" href="https://discord.gg/kubasrce">Discord</a></nav></header><div class="hero"><h1>KUBA’S PARADISE</h1><p>Rust Console • Kits, passes & ranks</p><a class="btn" href="#shop">Browse shop</a></div><main><section id="shop"><h2>Shop</h2><div class="filters" id="filters"></div><div class="grid" id="products"></div></section><p class="muted">Payments and delivery are handled by the linked store. Check the store for current prices and terms.</p></main><footer>© KUBA’S PARADISE · <a href="https://discord.gg/kubasrce">Discord</a></footer><script>
-// EDIT THIS: replace with your current Tip4Serv storefront URL.
-const STORE_URL='https://kubas2x.tip4serv.com/';
-// Each product: name, price in GBP, category, cooldown. Add a product-specific checkout URL as the fifth item if available.
+
+body{
+margin:0;
+background:#100d17;
+color:white;
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 20px;
+background:#171120;
+border-bottom:2px solid #843dce;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:20px;
+}
+
+.brand img{
+width:44px;
+height:44px;
+object-fit:contain;
+}
+
+button{
+cursor:pointer;
+border:none;
+color:white;
+}
+
+.cart{
+background:#7c35c5;
+border-radius:12px;
+padding:12px 16px;
+font-size:19px;
+}
+
+.hero{
+text-align:center;
+padding:18px;
+}
+
+.hero img{
+width:100%;
+max-width:1200px;
+border-radius:15px;
+}
+
+nav{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+padding:15px;
+max-width:1200px;
+margin:auto;
+}
+
+nav button{
+padding:15px 8px;
+background:#251831;
+border:1px solid #653393;
+border-radius:10px;
+font-size:14px;
+}
+
+nav button:hover{
+background:#7735b8;
+}
+
+main{
+max-width:1200px;
+margin:auto;
+padding:16px;
+}
+
+h1,h2{
+color:#d6a8ff;
+}
+
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-bottom:20px;
+}
+
+.filters button{
+padding:10px 15px;
+border-radius:20px;
+background:#291c36;
+border:1px solid #64348b;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:18px;
+}
+
+.product{
+background:linear-gradient(145deg,#24182f,#17111e);
+border:1px solid #583274;
+border-radius:16px;
+overflow:hidden;
+padding:16px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.product:hover{
+border-color:#b66bff;
+}
+
+.product-art{
+height:125px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle,#593080,#1b1325);
+border-radius:10px;
+font-size:42px;
+}
+
+.product h3{
+margin:5px 0;
+font-size:21px;
+}
+
+.price{
+color:#c58aff;
+font-size:25px;
+}
+
+.cooldown{
+color:#b9a8c9;
+font-size:14px;
+}
+
+.buy{
+background:linear-gradient(90deg,#7434c1,#a64cff);
+padding:13px;
+border-radius:9px;
+font-size:16px;
+width:100%;
+}
+
+.gift{
+background:#24172f;
+border:1px solid #a45ce0;
+padding:12px;
+border-radius:9px;
+font-size:15px;
+width:100%;
+}
+
+.panel{
+background:#21162c;
+border:1px solid #65358a;
+padding:20px;
+border-radius:14px;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#000b;
+z-index:30;
+display:none;
+align-items:center;
+justify-content:center;
+padding:16px;
+}
+
+.modal{
+background:#20152b;
+border:1px solid #8644bc;
+border-radius:18px;
+padding:22px;
+width:100%;
+max-width:430px;
+max-height:85vh;
+overflow:auto;
+}
+
+.modal input{
+width:100%;
+padding:12px;
+background:#100d17;
+color:white;
+border:1px solid #704292;
+border-radius:8px;
+margin:10px 0;
+}
+
+.close{
+background:#382544;
+padding:9px 14px;
+border-radius:8px;
+float:right;
+}
+
+.cart-item{
+padding:12px 0;
+border-bottom:1px solid #513465;
+}
+
+.remove{
+background:#51263e;
+padding:6px 10px;
+border-radius:6px;
+margin-top:8px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#ad98bc;
+}
+
+[hidden]{
+display:none!important;
+}
+
+@media(max-width:600px){
+nav{
+grid-template-columns:repeat(2,1fr);
+}
+.grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.product{
+padding:10px;
+}
+.product h3{
+font-size:16px;
+}
+.product-art{
+height:85px;
+}
+.buy,.gift{
+font-size:12px;
+}
+.brand{
+font-size:15px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<img src="kuba-icon.png">
+KUBA'S PARADISE
+</div>
+
+<button class="cart" onclick="openCart()">
+🛒 <span id="count">0</span>
+</button>
+</header>
+
+<div class="hero">
+<img src="kuba-banner.png" alt="Kuba's Paradise">
+</div>
+
+<nav>
+<button onclick="showPage('shop')">Shop</button>
+<button onclick="showPage('profile')">My Profile</button>
+<button onclick="showPage('loyalty')">Loyalty</button>
+<button onclick="showPage('spenders')">Top Spenders</button>
+</nav>
+
+<main>
+
+<section id="shop">
+<h1>Store</h1>
+
+<div class="filters">
+<button onclick="filterProducts('All')">All</button>
+<button onclick="filterProducts('Build')">Build</button>
+<button onclick="filterProducts('Gun')">Gun</button>
+<button onclick="filterProducts('Farm')">Farm</button>
+<button onclick="filterProducts('Vehicle')">Vehicle</button>
+<button onclick="filterProducts('Electric')">Electric</button>
+<button onclick="filterProducts('Raid')">Raid</button>
+</div>
+
+<div class="grid" id="products"></div>
+</section>
+
+<section id="profile" hidden>
+<h1>My Profile</h1>
+<div class="panel">
+<h2>Discord Account</h2>
+<p>Not connected</p>
+<p>Current Rank: None</p>
+<p>Total Spent: £0.00</p>
+<h3>Purchases</h3>
+<p>No orders</p>
+<h3>Subscriptions</h3>
+<p>No active subscriptions</p>
+</div>
+</section>
+
+<section id="loyalty" hidden>
+<h1>Loyalty Ranks</h1>
+<div class="grid">
+<div class="panel"><h2>Apprentice</h2>£25</div>
+<div class="panel"><h2>Journeyman</h2>£100</div>
+<div class="panel"><h2>Artisan</h2>£150</div>
+<div class="panel"><h2>Master</h2>£250</div>
+<div class="panel"><h2>Grandmaster</h2>£500</div>
+</div>
+</section>
+
+<section id="spenders" hidden>
+<h1>Top Spenders</h1>
+
+<div class="filters">
+<button onclick="showBoard('all')">All Time</button>
+<button onclick="showBoard('daily')">Daily</button>
+</div>
+
+<div class="panel" id="board">
+No leaderboard data available.
+</div>
+</section>
+
+</main>
+
+<div class="overlay" id="cartModal">
+<div class="modal">
+<button class="close" onclick="closeModal('cartModal')">✕</button>
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<h3 id="total">Total: £0.00</h3>
+<button class="buy" onclick="checkout()">Continue to Store</button>
+</div>
+</div>
+
+<div class="overlay" id="giftModal">
+<div class="modal">
+<button class="close" onclick="closeModal('giftModal')">✕</button>
+<h2>Gift to Someone</h2>
+<p id="giftProduct"></p>
+<input id="recipient" placeholder="Recipient Discord username">
+<button class="gift" onclick="addGift()">Add Gift to Cart</button>
+</div>
+</div>
+
+<footer>
+KUBA'S PARADISE • Rust Console Store
+</footer>
+
+<script>
+
+const storeURL="https://kubas2x.tip4serv.com/";
+
 const products=[
-['Standard Build Pack',14.99,'Lifetime kits','48h'],['Build Plus Pack',29.99,'Lifetime kits','48h'],['Standard Gunna Pack',15.99,'Lifetime kits','12h'],['Gunna Expert Pack',29.99,'Lifetime kits','48h'],['Component Pack',19.99,'Lifetime kits','48h'],['Bradley Pack',19.99,'Lifetime kits','8h'],['Standard Electric Pack',13.99,'Lifetime kits','24h'],['Electric Plus Pack',19.99,'Lifetime kits','48h'],['Vehicle Pass',19.99,'Passes','Separate timers'],['Quick Roadster',19.99,'Quick claim','45m'],['Quick Metal',24.99,'Quick claim','60m'],['Quick Tommy',14.99,'Quick claim','30m'],['Quick Grief',9.99,'Quick claim','15m'],['Heavy Raid',11.99,'One-time','One-time'],['Light Raid',7.99,'One-time','One-time'],['Silent Shooter',4.99,'One-time','One-time'],['HV PVP',4.99,'One-time','One-time'],['Satchel Raider',4.59,'One-time','One-time'],['Vehicle Pass Subscription',11.99,'Passes','Separate timers']];
-const categories=['All','Lifetime kits','Quick claim','One-time','Passes'];let selected='All';
-function render(){const filters=document.getElementById('filters');filters.replaceChildren();categories.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===selected?'active':'';b.onclick=()=>{selected=c;render()};filters.append(b)});const grid=document.getElementById('products');grid.replaceChildren();products.filter(p=>selected==='All'||p[2]===selected).forEach(p=>{const card=document.createElement('article');card.className='card';const art=document.createElement('div');art.className='art';art.textContent='K';const h=document.createElement('h3');h.textContent=p[0];const price=document.createElement('div');price.className='price';price.textContent='£'+p[1].toFixed(2);const desc=document.createElement('p');desc.className='muted';desc.textContent=p[2]+' · '+p[3];const a=document.createElement('a');a.className='btn';a.textContent='Open store';a.href=p[4]||STORE_URL;card.append(art,h,price,desc,a);grid.append(card)})}render();
-</script></body></html>
+["Standard Build Pack",14.99,"48h","Build"],
+["Build Plus Pack",29.99,"48h","Build"],
+["Standard Gunna Pack",15.99,"12h","Gun"],
+["Gunna Expert Pack",29.99,"48h","Gun"],
+["Quick Roadster Kit",19.99,"45 min","Vehicle"],
+["Quick Metal Kit",24.99,"60 min","Farm"],
+["Component Pack",19.99,"48h","Farm"],
+["Bradley Pack",19.99,"8h","Gun"],
+["Electric Plus Pack",19.99,"48h","Electric"],
+["Standard Electric Pack",13.99,"24h","Electric"],
+["Vehicle Pass",19.99,"Separate timers","Vehicle"],
+["Vehicle Pass Subscription",11.00,"Subscription","Vehicle"],
+["Quick Tommy",14.99,"30 min","Gun"],
+["Quick Grief",9.99,"15 min","Raid"],
+["Heavy Raid",11.99,"","Raid"],
+["Light Raid",7.99,"","Raid"],
+["Silent Shooter",4.99,"","Gun"],
+["HV PVP",4.99,"","Gun"],
+["Satchel Raider",4.99,"","Raid"]
+];
+
+const icons={
+Build:"🏠",
+Gun:"🎯",
+Farm:"📦",
+Vehicle:"🚗",
+Electric:"⚡",
+Raid:"💥"
+};
+
+let cart=JSON.parse(localStorage.getItem("kubaCart")||"[]");
+let selectedGift=0;
+
+function renderProducts(category="All"){
+const container=document.getElementById("products");
+
+container.innerHTML=products.map((p,i)=>{
+if(category!=="All"&&p[3]!==category)return "";
+
+return `
+<div class="product">
+<div class="product-art">${icons[p[3]]}</div>
+<h3>${p[0]}</h3>
+<div class="price">£${p[1].toFixed(2)}</div>
+<div class="cooldown">${p[2]?"Cooldown: "+p[2]:""}</div>
+<button class="buy" onclick="buyNow(${i})">Buy Now</button>
+<button class="gift" onclick="openGift(${i})">🎁 Gift to Someone</button>
+</div>`;
+}).join("");
+}
+
+function filterProducts(category){
+renderProducts(category);
+}
+
+function showPage(page){
+["shop","profile","loyalty","spenders"].forEach(id=>{
+document.getElementById(id).hidden=id!==page;
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function saveCart(){
+localStorage.setItem("kubaCart",JSON.stringify(cart));
+document.getElementById("count").textContent=cart.length;
+}
+
+function buyNow(i){
+cart.push({id:i,recipient:""});
+saveCart();
+openCart();
+}
+
+function openGift(i){
+selectedGift=i;
+document.getElementById("giftProduct").textContent=products[i][0];
+document.getElementById("recipient").value="";
+document.getElementById("giftModal").style.display="flex";
+}
+
+function addGift(){
+const recipient=document.getElementById("recipient").value.trim();
+
+if(!recipient){
+alert("Enter the recipient's Discord username.");
+return;
+}
+
+cart.push({id:selectedGift,recipient:recipient});
+saveCart();
+closeModal("giftModal");
+openCart();
+}
+
+function openCart(){
+const container=document.getElementById("cartItems");
+let total=0;
+
+container.innerHTML=cart.map((item,i)=>{
+const p=products[item.id];
+total+=p[1];
+
+return `
+<div class="cart-item">
+<strong>${p[0]}</strong>
+<p>£${p[1].toFixed(2)}</p>
+<p class="gift-name"></p>
+<button class="remove" onclick="removeItem(${i})">Remove</button>
+</div>`;
+}).join("");
+
+container.querySelectorAll(".gift-name").forEach((el,i)=>{
+el.textContent=cart[i].recipient
+? "Gift for: "+cart[i].recipient
+: "For yourself";
+});
+
+if(cart.length===0){
+container.textContent="Your cart is empty.";
+}
+
+document.getElementById("total").textContent=
+"Total: £"+total.toFixed(2);
+
+document.getElementById("cartModal").style.display="flex";
+}
+
+function removeItem(i){
+cart.splice(i,1);
+saveCart();
+openCart();
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+
+function checkout(){
+if(cart.length===0){
+alert("Your cart is empty.");
+return;
+}
+
+window.location.href=storeURL;
+}
+
+function showBoard(type){
+document.getElementById("board").textContent=
+type==="daily"
+?"No daily leaderboard data available."
+:"No all-time leaderboard data available.";
+}
+
+renderProducts();
+saveCart();
+
+</script>
+</body>
+</html>
